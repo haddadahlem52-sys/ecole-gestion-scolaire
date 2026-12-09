@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>School SaaS · School Portal</title>
+  <style>
+    :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202638;background:#f4f6fb;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 16px;background:#5b55d9;color:#fff;font-weight:650}button.secondary{background:#e9eaf7;color:#3f3b9c}button.danger{background:#fff0f0;color:#b42318}.wrap{max-width:1100px;margin:0 auto;padding:28px 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{font-size:20px;font-weight:800}.muted{color:#737b8e}.panel{background:white;border:1px solid #e7eaf2;border-radius:16px;padding:22px;box-shadow:0 8px 30px #26345a0a}.login{max-width:440px;margin:8vh auto}.field{display:grid;gap:7px;margin:14px 0}.field input,.field select{width:100%;border:1px solid #d9deea;border-radius:9px;padding:12px;background:#fff}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}.stat strong{font-size:30px;display:block;margin-top:8px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #edf0f5}th{color:#70788a;font-weight:650}.empty{padding:20px;color:#737b8e;text-align:center}.hidden{display:none!important}.error{color:#b42318;background:#fff0f0;padding:10px;border-radius:9px;margin:12px 0}.success{color:#087443;background:#eaf8f0;padding:10px;border-radius:9px;margin:12px 0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.small{font-size:13px}@media(max-width:760px){.grid,.cols{grid-template-columns:1fr}.top{align-items:flex-start}.form-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div><div class="brand">🎓 School SaaS</div><div class="muted small">Multi-school management platform</div></div><div id="headerActions"></div></header>
+    <section id="loginView" class="panel login">
+      <h1>School portal</h1><p class="muted">Sign in with the director account created by the Super Admin.</p>
+      <form id="loginForm">
+        <label class="field">Username or email<input name="login" autocomplete="username" required></label>
+        <label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" style="width:100%">Sign in</button>
+      </form>
+      <p class="muted small" style="margin-top:18px">Super Admin? <a href="superadmin.html">Open Super Admin dashboard</a>.</p>
+      <div id="loginMessage" aria-live="polite"></div>
+    </section>
+
+    <section id="dashboardView" class="hidden">
+      <div class="top"><div><h1 id="welcome" style="margin:0 0 5px">School dashboard</h1><div class="muted">Your school's data is loaded from the server.</div></div><span class="muted small" id="schoolLabel"></span></div>
+      <div class="grid">
+        <article class="panel stat"><span class="muted">Students</span><strong id="studentCount">—</strong></article>
+        <article class="panel stat"><span class="muted">Classes</span><strong id="classCount">—</strong></article>
+        <article class="panel stat"><span class="muted">Paid revenue</span><strong id="revenue">—</strong></article>
+      </div>
+      <div class="cols">
+        <section class="panel">
+          <div class="section-head"><h2 style="margin:0">Classes</h2></div>
+          <form id="classForm">
+            <div class="form-row"><label class="field">Class name<input name="name" placeholder="e.g. 1ère année A" required></label><label class="field">Level<input name="level" placeholder="Primary" ></label></div>
+            <div class="form-row"><label class="field">Capacity<input name="capacity" type="number" min="1" max="500" value="25" required></label><label class="field">School year<input name="school_year" value="2026-2027" required></label></div>
+            <button type="submit">Add class</button>
+          </form>
+          <div id="classMessage" aria-live="polite"></div>
+          <div style="overflow:auto;margin-top:14px"><table><thead><tr><th>Name</th><th>Level</th><th>Capacity</th></tr></thead><tbody id="classesBody"></tbody></table></div>
+        </section>
+        <section class="panel">
+          <div class="section-head"><h2 style="margin:0">Students</h2></div>
+          <form id="studentForm">
+            <div class="form-row"><label class="field">Student number<input name="student_number" required placeholder="ST-001"></label><label class="field">Full name<input name="full_name" required placeholder="Student full name"></label></div>
+            <div class="form-row"><label class="field">Class<select name="class_id" id="studentClass"><option value="">No class</option></select></label><label class="field">Birth date<input name="birth_date" type="date"></label></div>
+            <button type="submit">Add student</button>
+          </form>
+          <div id="studentMessage" aria-live="polite"></div>
+          <div style="overflow:auto;margin-top:14px"><table><thead><tr><th>Number</th><th>Name</th><th>Class ID</th></tr></thead><tbody id="studentsBody"></tbody></table></div>
+        </section>
+      </div>
+      <p class="muted small" style="margin-top:18px">MVP scope: real authentication, school-scoped dashboard, classes and students. Other academic modules are not connected to the SaaS API yet.</p>
+    </section>
+  </main>
+  <script src="assets/js/saas-portal.js"></script>
+</body>
+</html>
